@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paper Search</title>
+</head>
+<body>
+
+    <h1>Paper Search</h1>
+
+    <form method="POST">
+        <input name="paper_id" placeholder="Paper UUID">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    {% if paper %}
+        <h3>{{ paper.title }}</h3>
+        <p>{{ paper.author }}, {{ paper.year }} · {{ paper.field }}</p>
+        <p>Citations: {{ paper.citation_count }}</p>
+    {% endif %}
+
+    {% if backend_time is not none %}
+        <p>Backend processing: {{ "%.6f"|format(backend_time) }} s</p>
+    {% endif %}
+
+</body>
+</html>

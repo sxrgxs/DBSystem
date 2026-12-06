@@ -1,0 +1,29 @@
+{
+    "sophisticated_words": [
+        "Eigenvalue",
+        "Isomorphism",
+        "Homeomorphism",
+        "Manifold",
+        "Convergence",
+        "Bijectivity",
+        "Tensor",
+        "Stochasticity"
+    ],
+    "fields": [
+        "Linear Algebra",
+        "Abstract Algebra",
+        "Topology",
+        "Differential Geometry",
+        "Mathematical Analysis",
+        "Set Theory",
+        "Tensor Calculus",
+        "Probability Theory",
+        "Number Theory",
+        "Combinatorics",
+        "Graph Theory",
+        "Numerical Analysis",
+        "Optimization Theory",
+        "Mathematical Logic",
+        "Differential Equations"
+    ]
+}
