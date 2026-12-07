@@ -1,30 +1,90 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Paper Search</title>
+    <title>MiniDB - Social Network</title>
 </head>
 <body>
+    <h1>MiniDB - Social Network</h1>
 
-    <h1>Paper Search</h1>
-
+    <h2>Search by ID</h2>
     <form method="POST">
-        <input name="paper_id" placeholder="Paper UUID">
+        <input type="hidden" name="action" value="search_id">
+        <input name="user_id" placeholder="User UUID" required>
         <button type="submit">Search</button>
     </form>
 
-    {% if error %}
-        <p>{{ error }}</p>
-    {% endif %}
+    <h2>Search by name</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="search_name">
+        <input name="query" placeholder="Name" required>
+        <button type="submit">Search</button>
+    </form>
 
-    {% if paper %}
-        <h3>{{ paper.title }}</h3>
-        <p>{{ paper.author }}, {{ paper.year }} · {{ paper.field }}</p>
-        <p>Citations: {{ paper.citation_count }}</p>
+    <h2>Search by age</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="search_age">
+        <input type="number" name="min_age" placeholder="Minimum age" required>
+        <input type="number" name="max_age" placeholder="Maximum age" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Search by registration date</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="search_date">
+        <input type="date" name="start_date" required>
+        <input type="date" name="end_date" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Insert user</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="insert_user">
+        <input name="name" placeholder="Name" required>
+        <input type="number" name="age" placeholder="Age" min="0" max="120" required>
+        <input type="date" name="registration_date" required>
+        <button type="submit">Insert</button>
+    </form>
+
+    <h2>Modify user</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="modify_user">
+        <input name="user_id" placeholder="User UUID" required>
+        <input name="name" placeholder="New name">
+        <input type="number" name="age" placeholder="New age" min="0" max="120">
+        <input type="date" name="registration_date">
+        <button type="submit">Modify</button>
+    </form>
+
+    <h2>Delete user</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="delete_user">
+        <input name="user_id" placeholder="User UUID" required>
+        <button type="submit">Delete</button>
+    </form>
+
+    <h2>Add friend</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="add_friend">
+        <input name="user_id" placeholder="User UUID" required>
+        <input name="friend_id" placeholder="Friend UUID" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Remove friend</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="remove_friend">
+        <input name="user_id" placeholder="User UUID" required>
+        <input name="friend_id" placeholder="Friend UUID" required>
+        <button type="submit">Remove</button>
+    </form>
+
+    {% if result %}
+        <h2>Result</h2>
+        <textarea readonly rows="20" cols="100">{{ result }}</textarea>
     {% endif %}
 
     {% if backend_time is not none %}
         <p>Backend processing: {{ "%.6f"|format(backend_time) }} s</p>
     {% endif %}
-
 </body>
 </html>

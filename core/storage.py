@@ -1,33 +1,37 @@
 from .indexing import AVLTreeMap
-from .graph import CitationGraph
+from .graph import FriendshipGraph
 import uuid
 import json
 
 indexed_data = AVLTreeMap()
-year_index = AVLTreeMap()
-citation_index = AVLTreeMap()
-citation_graph = CitationGraph()
+age_index = AVLTreeMap()
+registration_index = AVLTreeMap()
+friendship_graph = FriendshipGraph()
 
 with open("data/dataset.json", "r") as file:
     data = json.load(file)
 
 items = []
-year_items = []
-citation_items = []
+age_items = []
+registration_items = []
 
 for row in data:
-    paper_id = uuid.UUID(row["paper_id"]).int
-    references = [uuid.UUID(ref).int for ref in row["references"]]
+    user_id = uuid.UUID(row["user_id"]).int
+    friends = [uuid.UUID(friend).int for friend in row["friends"]]
 
-    paper = {"title": row["title"], "author": row["author"],
-             "year": row["year"], "field": row["field"],
-             "citation_count": row["citation_count"], "references": references}
+    user = {
+        "name": row["name"],
+        "age": row["age"],
+        "registration_date": row["registration_date"],
+        "friend_count": row["friend_count"],
+        "friends": friends
+    }
 
-    items.append((paper_id, paper))
-    year_items.append(((paper["year"], paper_id), paper_id))
-    citation_items.append(((paper["citation_count"], paper_id), paper_id))
-    citation_graph.add_paper(paper_id, references)
+    items.append((user_id, user))
+    age_items.append(((user["age"], user_id), user_id))
+    registration_items.append(((user["registration_date"], user_id), user_id))
+    friendship_graph.add_user(user_id, friends)
 
 indexed_data.bulk_load(items)
-year_index.bulk_load(year_items)
-citation_index.bulk_load(citation_items)
+age_index.bulk_load(age_items)
+registration_index.bulk_load(registration_items)

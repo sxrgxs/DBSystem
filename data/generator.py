@@ -8,25 +8,27 @@ fake = Faker()
 rows = 1_000_000
 data = list()
 
-with open("words.json", "r") as file:
-    words = json.load(file)
-
 for i in range(rows):
-    data.append({'paper_id': str(uuid.uuid4()),
-        'title': fake.sentence(nb_words=8, ext_word_list=words["sophisticated_words"]), 'author': fake.name(),
-        'year': random.randint(1899, 2026), 'field': fake.sentence(nb_words=1, ext_word_list=words["fields"]),
-        'citation_count': 0, 'references': []})
+    data.append({'user_id': str(uuid.uuid4()), 'name': fake.name(),
+        'age': random.randint(18, 80),
+        'registration_date': str(fake.date_between(start_date="-10y", end_date="today")),
+        'friend_count': 0, 'friends': []})
 
-data.sort(key=lambda paper: paper['year'])
-
-for i, paper in enumerate(data):
-    count = random.randint(0, min(30, i))
-    selected = random.sample(range(i), count)
-
+for i, user in enumerate(data):
+    count = random.randint(0, 30)
+    selected = random.sample(range(rows - 1), count)
     for index in selected:
-        referenced_paper = data[index]
-        paper['references'].append(referenced_paper['paper_id'])
-        referenced_paper['citation_count'] += 1
+        if index >= i:
+            index += 1
+        friend_id = data[index]['user_id']
+        if friend_id in user['friends']:
+            continue
+
+        user['friends'].append(friend_id)
+        data[index]['friends'].append(user['user_id'])
+
+for user in data:
+    user['friend_count'] = len(user['friends'])
 
 with open("dataset.json", "w") as file:
     json.dump(data, file, indent=None)

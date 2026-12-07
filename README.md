@@ -138,3 +138,6 @@ The timings in the first two rows are not exactly equivalent. For Streamlit, I m
 The main thing I learned is that a fast database lookup does not always mean that the user will see the result quickly. The interface and the communication between the browser and the backend also affect the response time.
 
 For this project, I decided to use Flask with HTML, while keeping the existing in-memory database and data structures.
+
+
+`python -m ui.app`
