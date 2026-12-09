@@ -9,10 +9,8 @@ rows = 1_000_000
 data = list()
 
 for i in range(rows):
-    data.append({'user_id': str(uuid.uuid4()), 'name': fake.name(),
-        'age': random.randint(18, 80),
-        'registration_date': str(fake.date_between(start_date="-10y", end_date="today")),
-        'friend_count': 0, 'friends': []})
+    data.append({'user_id': str(uuid.uuid4()), 'name': fake.name(),'age': random.randint(18, 80),
+        'registration_date': str(fake.date_between(start_date="-10y", end_date="today")),'friend_count': 0, 'friends': []})
 
 for i, user in enumerate(data):
     count = random.randint(0, 30)
@@ -23,7 +21,6 @@ for i, user in enumerate(data):
         friend_id = data[index]['user_id']
         if friend_id in user['friends']:
             continue
-
         user['friends'].append(friend_id)
         data[index]['friends'].append(user['user_id'])
 

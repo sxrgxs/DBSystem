@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>MiniDB - Social Network</title>
+    <title>Social Network DB</title>
 </head>
 <body>
-    <h1>MiniDB - Social Network</h1>
+    <h1>Social Network DB</h1>
 
     <h2>Search by ID</h2>
     <form method="POST">
@@ -40,8 +40,8 @@
     <form method="POST">
         <input type="hidden" name="action" value="insert_user">
         <input name="name" placeholder="Name" required>
-        <input type="number" name="age" placeholder="Age" min="0" max="120" required>
-        <input type="date" name="registration_date" required>
+        <input type="number" name="age" placeholder="Age"
+               min="0" max="120" required>
         <button type="submit">Insert</button>
     </form>
 
@@ -50,8 +50,8 @@
         <input type="hidden" name="action" value="modify_user">
         <input name="user_id" placeholder="User UUID" required>
         <input name="name" placeholder="New name">
-        <input type="number" name="age" placeholder="New age" min="0" max="120">
-        <input type="date" name="registration_date">
+        <input type="number" name="age" placeholder="New age"
+               min="0" max="120">
         <button type="submit">Modify</button>
     </form>
 
@@ -78,9 +78,62 @@
         <button type="submit">Remove</button>
     </form>
 
+    <h3>BFS Traversal</h3>
+    <form method="POST">
+        <input type="hidden" name="action" value="bfs">
+        <input name="user_id" placeholder="Starting user UUID" required>
+        <button type="submit">Run BFS</button>
+    </form>
+
+    <h3>Shortest Path</h3>
+    <form method="POST">
+        <input type="hidden" name="action" value="shortest_path">
+        <input name="user_id" placeholder="Starting user UUID" required>
+        <input name="friend_id" placeholder="Destination user UUID" required>
+        <button type="submit">Find Path</button>
+    </form>
+
+    <h3>Connectivity</h3>
+    <form method="POST">
+        <input type="hidden" name="action" value="connectivity">
+        <input name="user_id" placeholder="First user UUID" required>
+        <input name="friend_id" placeholder="Second user UUID" required>
+        <button type="submit">Check Connectivity</button>
+    </form>
+
+    <h3>Connected Components</h3>
+    <form method="POST">
+        <input type="hidden" name="action" value="components">
+        <button type="submit">Find Components</button>
+    </form>
+
+    <h2>Analytics and Statistics</h2>
+
+    <h3>Statistics</h3>
+    <form method="POST">
+        <input type="hidden" name="action" value="statistics">
+        <select name="field" required>
+            <option value="age">Age</option>
+            <option value="friend_count">Friend Count</option>
+        </select>
+        <button type="submit">Calculate Statistics</button>
+    </form>
+
+    <h3>Top-K Users</h3>
+    <form method="POST">
+        <input type="hidden" name="action" value="top_k">
+        <input type="number" name="k" placeholder="K"
+               min="1" max="100" required>
+        <select name="field" required>
+            <option value="friend_count">Friend Count</option>
+            <option value="age">Age</option>
+        </select>
+        <button type="submit">Find Top-K</button>
+    </form>
+
     {% if result %}
         <h2>Result</h2>
-        <textarea readonly rows="20" cols="100">{{ result }}</textarea>
+        <textarea readonly rows="25" cols="110">{{ result }}</textarea>
     {% endif %}
 
     {% if backend_time is not none %}
