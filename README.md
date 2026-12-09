@@ -52,6 +52,8 @@ Once the server is running, open:
 http://127.0.0.1:5000
 ```
 
+**Important!! The results of your queries are seen in the end of the page, please scroll down.**
+
 To stop the server, press `Ctrl + C` in the terminal.
 
 ## Project Structure
